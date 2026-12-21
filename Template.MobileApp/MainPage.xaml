@@ -27,7 +27,9 @@
 
     <ContentPage.Behaviors>
         <s:AppLifecycleBehavior />
-        <mct:StatusBarBehavior ApplyOn="OnBehaviorAttachedTo" StatusBarColor="White" StatusBarStyle="DarkContent" />
+        <mct:StatusBarBehavior ApplyOn="OnBehaviorAttachedTo"
+                               StatusBarColor="White"
+                               StatusBarStyle="DarkContent" />
     </ContentPage.Behaviors>
 
     <!-- Content -->
