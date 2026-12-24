@@ -32,7 +32,7 @@ public sealed partial class DataAccessor
     [Delete(typeof(DataEntity))]
     public partial ValueTask<int> DeleteDataAsync(long id);
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     [SelectSingle(typeof(DataEntity))]
     public partial ValueTask<DataEntity?> QueryDataAsync(long id);
 
@@ -62,7 +62,7 @@ public sealed partial class DataAccessor
     [Query]
     public partial ValueTask<List<WorkEntity>> QueryWorkListAsync();
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     [SelectSingle(typeof(WorkEntity))]
     public partial ValueTask<WorkEntity?> QueryWorkAsync(long id);
 
@@ -123,7 +123,7 @@ public sealed partial class DataAccessor
     [Query]
     public partial ValueTask<List<HistoryEntity>> QueryHistoryListAsync(int limit);
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     public partial ValueTask<AccountSummary?> QueryAccountSummaryAsync(HistoryKind payment, HistoryKind charge, HistoryKind point);
 
     [Execute]

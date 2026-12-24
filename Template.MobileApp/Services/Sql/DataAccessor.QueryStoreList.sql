@@ -4,10 +4,10 @@ FROM
     Store
 WHERE
     1 = 1
-/*% if (keyword != null) { */
+/*% if (IsNotNull(keyword)) { */
     AND (Name LIKE /*@ keyword */'' ESCAPE '\' OR Area LIKE /*@ keyword */'' ESCAPE '\')
 /*% } */
-/*% if (category != null) { */
+/*% if (IsNotNull(category)) { */
     AND Category = /*@ category */0
 /*% } */
 ORDER BY
