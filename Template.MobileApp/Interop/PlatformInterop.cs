@@ -92,7 +92,7 @@ public sealed class PlatformInterop : IPlatformInterop
 
     public ValueTask ShowToastAsync(string message)
     {
-        return dialog.Toast(message);
+        return dialog.ToastAsync(message);
     }
 
     //--------------------------------------------------------------------------------

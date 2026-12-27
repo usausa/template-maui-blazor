@@ -127,11 +127,11 @@ public sealed partial class MainPageViewModel : ExtendViewModelBase, IAppLifecyc
     public async void OnCreated()
     {
         // ReSharper disable AsyncVoidLambda
-        Disposables.Add(notification.TappedAsObservable().ObserveOnCurrentContext().Subscribe(async x => await dialog.Toast(FormatNotificationTap(x), true)));
+        Disposables.Add(notification.TappedAsObservable().ObserveOnCurrentContext().Subscribe(async x => await dialog.ToastAsync(FormatNotificationTap(x), true)));
         // ReSharper restore AsyncVoidLambda
         if (notification.TakePendingTap() is { } pending)
         {
-            await dialog.Toast(FormatNotificationTap(pending), true);
+            await dialog.ToastAsync(FormatNotificationTap(pending), true);
         }
     }
 

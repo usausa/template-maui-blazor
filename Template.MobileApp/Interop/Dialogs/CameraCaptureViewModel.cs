@@ -45,7 +45,7 @@ public sealed class CameraCaptureViewModel : DialogViewModelBase, IPopupInitiali
         await using var input = await Controller.CaptureWithTimeoutAsync();
         if (input is null)
         {
-            await dialog.Toast("撮影できませんでした。もう一度押してください。");
+            await dialog.ToastAsync("撮影できませんでした。もう一度押してください。");
             return;
         }
 
