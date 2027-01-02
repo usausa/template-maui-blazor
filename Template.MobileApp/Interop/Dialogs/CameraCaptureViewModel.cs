@@ -50,6 +50,12 @@ public sealed class CameraCaptureViewModel : DialogViewModelBase, IPopupInitiali
         }
 
         var image = await Task.Run(() => Encode(input));
+        if (image is null)
+        {
+            await dialog.ToastAsync("撮影できませんでした。もう一度押してください。");
+            return;
+        }
+
         await CloseAsync(image);
     }
 
@@ -57,12 +63,17 @@ public sealed class CameraCaptureViewModel : DialogViewModelBase, IPopupInitiali
     // Helper
     //--------------------------------------------------------------------------------
 
-    private byte[] Encode(Stream input)
+    private byte[]? Encode(Stream input)
     {
         using var bitmap = ImageHelper.ToNormalizeBitmap(input);
+        if (bitmap is null)
+        {
+            return null;
+        }
+
         var factor = Math.Min(1d, (double)maxSize / Math.Max(bitmap.Width, bitmap.Height));
         using var resized = ImageHelper.Resize(bitmap, factor);
-        using var data = resized.Encode(SKEncodedImageFormat.Jpeg, JpegQuality);
-        return data.ToArray();
+        using var data = resized?.Encode(SKEncodedImageFormat.Jpeg, JpegQuality);
+        return data?.ToArray();
     }
 }

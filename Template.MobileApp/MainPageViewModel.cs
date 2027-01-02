@@ -94,7 +94,7 @@ public sealed partial class MainPageViewModel : ExtendViewModelBase, IAppLifecyc
 
         // WebView
         WebView.Failed += OnWebViewFailed;
-        Disposables.Add(WebView.AsObservable(nameof(BlazorWebViewController.Status)).Subscribe(x =>
+        Disposables.Add(WebView.ObserveProperty(nameof(BlazorWebViewController.Status)).Subscribe(x =>
         {
             if (x.Status != BlazorWebViewStatus.Started)
             {
